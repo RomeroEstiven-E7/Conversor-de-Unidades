@@ -1,0 +1,207 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.pantalla-instrumento {
+  background: #599d70;
+  color: #0d2818;
+  padding: 16px 18px;
+  box-sizing: border-box;
+  border: 6px solid #2b2b2b;
+  border-radius: 14px;
+  box-shadow: inset 2px 2px 5px 3px rgba(1, 46, 1, 0.5), 0 2px 4px rgba(0, 0, 0, 0.4);
+  font-family: 'Courier New', Courier, monospace;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 165px;
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.pantalla-instrumento.pantalla-error {
+  background: #7a8264;
+  border-color: #4a2222;
+}
+
+/* Header de pantalla */
+.pantalla-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed rgba(13, 40, 24, 0.35);
+  font-weight: 700;
+}
+
+.pantalla-indicador {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.led-indicador {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  background: #3f6048;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+  transition: all 0.2s ease;
+}
+
+.led-indicador.led-activo {
+  background: #00ff66;
+  box-shadow: 0 0 6px #00ff66;
+}
+
+.led-indicador.led-error {
+  background: #ff3333;
+  box-shadow: 0 0 6px #ff3333;
+}
+
+.pantalla-relacion {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.badge-sistema {
+  font-size: 0.65rem;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  border: 1px solid rgba(0, 0, 0, 0.4);
+}
+
+.badge-si {
+  background: rgba(14, 56, 122, 0.18);
+  color: #06214d;
+}
+
+.badge-imp {
+  background: rgba(153, 76, 0, 0.2);
+  color: #4a2500;
+}
+
+.separador-flecha {
+  font-size: 0.75rem;
+  color: rgba(13, 40, 24, 0.7);
+}
+
+/* Origen / lectura previa */
+.pantalla-origen {
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 8px;
+  color: rgba(13, 40, 24, 0.85);
+  flex-wrap: wrap;
+}
+
+.etiqueta-origen {
+  font-size: 0.68rem;
+  opacity: 0.8;
+}
+
+.valor-origen {
+  word-break: break-all;
+}
+
+.simbolo-origen {
+  font-weight: 800;
+}
+
+.nombre-unidad-origen {
+  font-size: 0.72rem;
+  opacity: 0.75;
+}
+
+/* Cuerpo con resultado */
+.pantalla-cuerpo {
+  margin: 10px 0;
+}
+
+.resultado-contenedor {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.valor-resultado {
+  font-size: 2.1rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #07170e;
+  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.15);
+  word-break: break-all;
+  text-align: right;
+  display: block;
+}
+
+.unidad-resultado-bloque {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.1;
+  padding-bottom: 2px;
+}
+
+.simbolo-destino {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #0b2214;
+}
+
+.nombre-destino {
+  font-size: 0.68rem;
+  font-weight: 700;
+  opacity: 0.8;
+}
+
+/* Mensaje de error */
+.mensaje-error-bloque {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(184, 53, 53, 0.15);
+  border: 1px solid rgba(168, 30, 30, 0.5);
+  border-radius: 6px;
+  padding: 8px 10px;
+  color: #4a0d0d;
+}
+
+.icono-alerta {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.texto-error {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* Footer de pantalla */
+.pantalla-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.62rem;
+  opacity: 0.75;
+  border-top: 1px dashed rgba(13, 40, 24, 0.25);
+  padding-top: 5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}

@@ -1,0 +1,181 @@
+<form class="formulario-instrumento" (submit)="$event.preventDefault()" novalidate>
+  <!-- Selector de Categoría (Pestañas / Teclas de Modo) -->
+  <fieldset class="panel-categoria">
+    <legend class="legend-tecnica">MAGNITUD DE MEDICIÓN</legend>
+    <div class="grupo-botones-categoria" role="radiogroup" aria-label="Selección de magnitud">
+      @for (cat of categories(); track cat.id) {
+        <button
+          type="button"
+          class="btn-categoria"
+          role="radio"
+          [attr.aria-checked]="category() === cat.id"
+          [class.categoria-activa]="category() === cat.id"
+          (click)="onCategorySelect(cat.id)"
+        >
+          <span class="indicador-modo"></span>
+          {{ cat.label }}
+        </button>
+      }
+    </div>
+  </fieldset>
+
+  <!-- Campo de Entrada de Valor Numérico -->
+  <fieldset class="panel-valor">
+    <legend class="legend-tecnica">VALOR A MEDIR</legend>
+    <div class="campo-valor-contenedor">
+      <label for="input-valor" class="label-flotante">CANTIDAD</label>
+      <input
+        id="input-valor"
+        name="inputValor"
+        type="number"
+        class="input-numerico"
+        inputmode="decimal"
+        placeholder="0"
+        [value]="inputValue()"
+        [min]="minAllowed()"
+        [step]="'any'"
+        [attr.aria-invalid]="!isValid()"
+        (input)="onInputChange($event)"
+      />
+    </div>
+  </fieldset>
+
+  <!-- Selectores de Unidad Origen, Destino y Botón de Intercambio -->
+  <fieldset class="panel-unidades">
+    <legend class="legend-tecnica">CANAL DE CONVERSIÓN</legend>
+
+    <div class="fila-canales">
+      <!-- Origen -->
+      <div class="canal-bloque">
+        <label for="select-origen" class="label-canal">
+          <span>ORIGEN</span>
+          <span class="badge-tag">DE</span>
+        </label>
+        <select
+          id="select-origen"
+          name="selectOrigen"
+          class="select-instrumento"
+          [value]="fromUnitId()"
+          (change)="onFromSelect($event)"
+        >
+          <optgroup label="Sistema Internacional (SI)">
+            @for (unit of unidadesSI(); track unit.id) {
+              <option [value]="unit.id" [selected]="unit.id === fromUnitId()">
+                {{ unit.name }} ({{ unit.symbol }})
+              </option>
+            }
+          </optgroup>
+          <optgroup label="Sistema Imperial">
+            @for (unit of unidadesImperial(); track unit.id) {
+              <option [value]="unit.id" [selected]="unit.id === fromUnitId()">
+                {{ unit.name }} ({{ unit.symbol }})
+              </option>
+            }
+          </optgroup>
+        </select>
+      </div>
+
+      <!-- Botón Táctil de Intercambio -->
+      <div class="canal-swap">
+        <button
+          type="button"
+          class="btn-swap"
+          title="Intercambiar unidades (origen ⇄ destino)"
+          aria-label="Intercambiar unidad origen y destino"
+          (click)="onSwap()"
+        >
+          <span class="simbolo-swap" aria-hidden="true">⇄</span>
+        </button>
+      </div>
+
+      <!-- Destino -->
+      <div class="canal-bloque">
+        <label for="select-destino" class="label-canal">
+          <span>DESTINO</span>
+          <span class="badge-tag">A</span>
+        </label>
+        <select
+          id="select-destino"
+          name="selectDestino"
+          class="select-instrumento"
+          [value]="toUnitId()"
+          (change)="onToSelect($event)"
+        >
+          <optgroup label="Sistema Internacional (SI)">
+            @for (unit of unidadesSI(); track unit.id) {
+              <option [value]="unit.id" [selected]="unit.id === toUnitId()">
+                {{ unit.name }} ({{ unit.symbol }})
+              </option>
+            }
+          </optgroup>
+          <optgroup label="Sistema Imperial">
+            @for (unit of unidadesImperial(); track unit.id) {
+              <option [value]="unit.id" [selected]="unit.id === toUnitId()">
+                {{ unit.name }} ({{ unit.symbol }})
+              </option>
+            }
+          </optgroup>
+        </select>
+      </div>
+    </div>
+  </fieldset>
+
+  <!-- Teclado Táctil de Instrumento Científico -->
+  <fieldset class="panel-teclado">
+    <legend class="legend-tecnica">TECLADO TÁCTIL</legend>
+    <div class="grilla-teclado">
+      <!-- Fila 1 -->
+      <button type="button" class="tecla" (click)="onKeypadPress('7')">7</button>
+      <button type="button" class="tecla" (click)="onKeypadPress('8')">8</button>
+      <button type="button" class="tecla" (click)="onKeypadPress('9')">9</button>
+      <button
+        type="button"
+        class="tecla tecla-accion"
+        title="Borrar último dígito"
+        [disabled]="inputValue() === '0' || inputValue() === ''"
+        (click)="onKeypadPress('backspace')"
+      >
+        DEL
+      </button>
+
+      <!-- Fila 2 -->
+      <button type="button" class="tecla" (click)="onKeypadPress('4')">4</button>
+      <button type="button" class="tecla" (click)="onKeypadPress('5')">5</button>
+      <button type="button" class="tecla" (click)="onKeypadPress('6')">6</button>
+      <button
+        type="button"
+        class="tecla tecla-alerta"
+        title="Limpiar entrada a cero"
+        (click)="onKeypadPress('clear')"
+      >
+        AC
+      </button>
+
+      <!-- Fila 3 -->
+      <button type="button" class="tecla" (click)="onKeypadPress('1')">1</button>
+      <button type="button" class="tecla" (click)="onKeypadPress('2')">2</button>
+      <button type="button" class="tecla" (click)="onKeypadPress('3')">3</button>
+      <button
+        type="button"
+        class="tecla tecla-accion"
+        title="Cambiar signo positivo/negativo"
+        [disabled]="category() !== 'temperatura'"
+        (click)="onKeypadPress('+/-')"
+      >
+        ±
+      </button>
+
+      <!-- Fila 4 -->
+      <button type="button" class="tecla tecla-cero" (click)="onKeypadPress('0')">0</button>
+      <button type="button" class="tecla" (click)="onKeypadPress('.')">.</button>
+      <button
+        type="button"
+        class="tecla tecla-swap-mini"
+        title="Invertir unidades"
+        (click)="onSwap()"
+      >
+        ⇄
+      </button>
+    </div>
+  </fieldset>
+</form>

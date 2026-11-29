@@ -1,0 +1,80 @@
+<section
+  class="pantalla-instrumento"
+  role="region"
+  aria-label="Pantalla de resultados de medición"
+  [class.pantalla-error]="!isValid()"
+>
+  <!-- Barra superior de estado / metadata del display -->
+  <header class="pantalla-header">
+    <div class="pantalla-indicador">
+      <span
+        class="led-indicador"
+        [class.led-activo]="isValid()"
+        [class.led-error]="!isValid()"
+      ></span>
+      <span class="pantalla-modo">
+        @if (isValid()) {
+          MEDICIÓN ACTIVA
+        } @else {
+          ERROR DE ENTRADA
+        }
+      </span>
+    </div>
+
+    @if (fromUnit() && toUnit()) {
+      <div class="pantalla-relacion">
+        <span class="badge-sistema" [class.badge-si]="fromUnit()?.system === 'SI'" [class.badge-imp]="fromUnit()?.system === 'Imperial'">
+          {{ fromUnit()?.system }}
+        </span>
+        <span class="separador-flecha">➔</span>
+        <span class="badge-sistema" [class.badge-si]="toUnit()?.system === 'SI'" [class.badge-imp]="toUnit()?.system === 'Imperial'">
+          {{ toUnit()?.system }}
+        </span>
+      </div>
+    }
+  </header>
+
+  <!-- Valor de entrada y lectura de conversión previa -->
+  <div class="pantalla-origen">
+    <span class="etiqueta-origen">ENTRADA:</span>
+    <span class="valor-origen">{{ inputValue() || '0' }}</span>
+    <span class="simbolo-origen">{{ fromUnit()?.symbol }}</span>
+    @if (fromUnit()) {
+      <span class="nombre-unidad-origen">({{ fromUnit()?.name }})</span>
+    }
+  </div>
+
+  <!-- Zona principal de resultado o mensaje de error -->
+  <div class="pantalla-cuerpo">
+    @if (isValid()) {
+      <div class="resultado-contenedor">
+        <output
+          class="valor-resultado"
+          aria-live="polite"
+          [attr.aria-invalid]="false"
+        >
+          {{ result() }}
+        </output>
+        <div class="unidad-resultado-bloque">
+          <span class="simbolo-destino">{{ toUnit()?.symbol }}</span>
+          <span class="nombre-destino">{{ toUnit()?.name }}</span>
+        </div>
+      </div>
+    } @else {
+      <div
+        class="mensaje-error-bloque"
+        role="alert"
+        aria-live="assertive"
+      >
+        <span class="icono-alerta" aria-hidden="true">⚠</span>
+        <p class="texto-error">{{ errorMessage() }}</p>
+      </div>
+    }
+  </div>
+
+  <!-- Pie de pantalla: información de escala -->
+  <footer class="pantalla-footer">
+    <span class="display-branding">DIGITAL SCIENTIFIC CONVERTER</span>
+    <span class="precision-tag">PRECISIÓN 10⁻⁶</span>
+  </footer>
+</section>
