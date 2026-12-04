@@ -3,27 +3,39 @@
   width: 100%;
 }
 
+/* Opción A: Pantalla VFD / OLED oscura de alto contraste acorde al chasis violeta */
 .pantalla-instrumento {
-  background: #599d70;
-  color: #0d2818;
-  padding: 16px 18px;
+  background: radial-gradient(circle at 80% 20%, #141b2d 0%, #0b0e19 75%);
+  color: #e6f4f1;
+  padding: 12px 14px;
   box-sizing: border-box;
-  border: 6px solid #2b2b2b;
+  border: 4px solid #0a0814;
   border-radius: 14px;
-  box-shadow: inset 2px 2px 5px 3px rgba(1, 46, 1, 0.5), 0 2px 4px rgba(0, 0, 0, 0.4);
+  box-shadow:
+    inset 0 2px 10px rgba(0, 0, 0, 0.85),
+    inset 0 0 18px rgba(163, 74, 226, 0.08),
+    0 0 0 1px rgba(173, 158, 224, 0.18),
+    0 4px 12px rgba(0, 0, 0, 0.5);
   font-family: 'Courier New', Courier, monospace;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 165px;
+  min-height: 132px;
   position: relative;
   overflow: hidden;
-  transition: background-color 0.25s ease, border-color 0.25s ease;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .pantalla-instrumento.pantalla-error {
-  background: #7a8264;
-  border-color: #4a2222;
+  background: radial-gradient(circle at 80% 20%, #24121d 0%, #140a11 75%);
+  border-color: #3d1424;
+  box-shadow:
+    inset 0 2px 10px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(255, 77, 109, 0.35),
+    0 4px 12px rgba(0, 0, 0, 0.5);
 }
 
 /* Header de pantalla */
@@ -31,11 +43,14 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.72rem;
-  letter-spacing: 0.05em;
-  padding-bottom: 6px;
-  border-bottom: 1px dashed rgba(13, 40, 24, 0.35);
+  gap: 6px;
+  font-size: clamp(0.6rem, 2.5vw, 0.72rem);
+  letter-spacing: 0.04em;
+  padding-bottom: 5px;
+  border-bottom: 1px dashed rgba(173, 158, 224, 0.22);
   font-weight: 700;
+  color: #b7b0d4;
+  white-space: nowrap;
 }
 
 .pantalla-indicador {
@@ -49,19 +64,21 @@
   height: 8px;
   border-radius: 50%;
   display: inline-block;
-  background: #3f6048;
-  box-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+  background: #3d3659;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.6);
   transition: all 0.2s ease;
 }
 
 .led-indicador.led-activo {
-  background: #00ff66;
-  box-shadow: 0 0 6px #00ff66;
+  background: #de4abe;
+  box-shadow:
+    0 0 8px #de4abe,
+    0 0 14px rgba(222, 74, 190, 0.65);
 }
 
 .led-indicador.led-error {
-  background: #ff3333;
-  box-shadow: 0 0 6px #ff3333;
+  background: #ff4d6d;
+  box-shadow: 0 0 8px #ff4d6d;
 }
 
 .pantalla-relacion {
@@ -72,61 +89,65 @@
 
 .badge-sistema {
   font-size: 0.65rem;
-  padding: 1px 5px;
-  border-radius: 3px;
+  padding: 2px 6px;
+  border-radius: 4px;
   font-weight: 800;
-  letter-spacing: 0.03em;
-  border: 1px solid rgba(0, 0, 0, 0.4);
+  letter-spacing: 0.04em;
+  border: 1px solid transparent;
 }
 
 .badge-si {
-  background: rgba(14, 56, 122, 0.18);
-  color: #06214d;
+  background: rgba(56, 189, 248, 0.14);
+  color: #7dd3fc;
+  border-color: rgba(56, 189, 248, 0.38);
 }
 
 .badge-imp {
-  background: rgba(153, 76, 0, 0.2);
-  color: #4a2500;
+  background: rgba(244, 114, 182, 0.14);
+  color: #f9a8d4;
+  border-color: rgba(244, 114, 182, 0.38);
 }
 
 .separador-flecha {
   font-size: 0.75rem;
-  color: rgba(13, 40, 24, 0.7);
+  color: #8b82ad;
 }
 
 /* Origen / lectura previa */
 .pantalla-origen {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 700;
   display: flex;
   align-items: baseline;
-  gap: 6px;
-  margin-top: 8px;
-  color: rgba(13, 40, 24, 0.85);
+  gap: 5px;
+  margin-top: 6px;
+  color: #c2bbd9;
   flex-wrap: wrap;
 }
 
 .etiqueta-origen {
   font-size: 0.68rem;
-  opacity: 0.8;
+  color: #8b82ad;
 }
 
 .valor-origen {
+  color: #f3f1fc;
   word-break: break-all;
 }
 
 .simbolo-origen {
   font-weight: 800;
+  color: #d8b4fe;
 }
 
 .nombre-unidad-origen {
   font-size: 0.72rem;
-  opacity: 0.75;
+  color: #9b92bd;
 }
 
 /* Cuerpo con resultado */
 .pantalla-cuerpo {
-  margin: 10px 0;
+  margin: 7px 0;
 }
 
 .resultado-contenedor {
@@ -138,13 +159,13 @@
 }
 
 .valor-resultado {
-  font-size: 2.1rem;
+  font-size: clamp(1.35rem, 5.5vw, 1.95rem);
   font-weight: 900;
-  line-height: 1;
+  line-height: 1.05;
   letter-spacing: -0.02em;
-  color: #07170e;
-  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.15);
-  word-break: break-all;
+  color: #f5f9ff;
+  text-shadow: 0 0 14px rgba(125, 211, 252, 0.28);
+  overflow-wrap: anywhere;
   text-align: right;
   display: block;
 }
@@ -160,13 +181,14 @@
 .simbolo-destino {
   font-size: 1.15rem;
   font-weight: 900;
-  color: #0b2214;
+  color: #f08ee0;
+  text-shadow: 0 0 8px rgba(222, 74, 190, 0.35);
 }
 
 .nombre-destino {
   font-size: 0.68rem;
   font-weight: 700;
-  opacity: 0.8;
+  color: #a9a2c4;
 }
 
 /* Mensaje de error */
@@ -174,16 +196,17 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  background: rgba(184, 53, 53, 0.15);
-  border: 1px solid rgba(168, 30, 30, 0.5);
+  background: rgba(255, 77, 109, 0.14);
+  border: 1px solid rgba(255, 77, 109, 0.45);
   border-radius: 6px;
   padding: 8px 10px;
-  color: #4a0d0d;
+  color: #ffb3c1;
 }
 
 .icono-alerta {
   font-size: 1.25rem;
   line-height: 1;
+  color: #ff4d6d;
 }
 
 .texto-error {
@@ -198,10 +221,12 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.62rem;
-  opacity: 0.75;
-  border-top: 1px dashed rgba(13, 40, 24, 0.25);
+  gap: 8px;
+  font-size: clamp(0.54rem, 2.2vw, 0.62rem);
+  color: #8279a3;
+  border-top: 1px dashed rgba(173, 158, 224, 0.18);
   padding-top: 5px;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
 }
